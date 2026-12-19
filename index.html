@@ -206,21 +206,13 @@ details[open]::details-content{block-size:auto;opacity:1}
 <script>
 document.documentElement.classList.add('js');
 (function(){
-  var items=[
-    ["7 Bills","Seven people give one bill each"],
-    ["7 Chocolates","Seven people bring one chocolate each"],
-    ["7 Toys","Seven people give one toy each"],
-    ["7 Books","Seven people give one book each"],
-    ["7 Candles","Seven people light one candle each"],
-    ["7 Wishes","Seven people share one wish each"],
-    ["7 Dances","Seven people share one dance each"]
-  ];
+  var items=[["7 Blue Bills", "Seven people give one blue bill each", ["Ninong Jv Baas", "Ninang Jhmee Villaceran", "Tito Alexis Batoon", "Ninang Charice Modelo", "Ninong Christian Cabungcal", "Tita Rotchelle Sulangi", "Ninang Karleth Ponce"]], ["7 Gifts", "Seven people give one gift each", ["Ninang Mary Chris Manalo", "Tita Kim Pineda", "Ninang Jean Jay Del Rosario", "Ninang Geraldine Angeles", "Ninang Rochelle Del Rosario", "Ninang Ronalyn Batoon", "Ninang Kate Limon"]], ["7 Wishes", "Seven people share one wish each", ["Ninong Jake Sulangi", "Tita Aj Lemon", "Tita Weng Rabang", "Lolo Fred Sulangi", "Lola Emy Manalo", "Tita Michelle Apilado", "Mommy Ren-Ren"]], ["7 Toys", "Seven people give one toy each", ["Kiera De Ayres", "Alex", "Jia Praise Villaceran", "Shazney Lucille Labrador", "Margarette Dalay", "Idrissa Sulangi", "Kiera Dwagne Yepes"]], ["7 Balloons", "Seven people bring one balloon each", ["Amaryah Modelo", "Dylan Troy Montoya", "Riell Del Rosario", "Brent Caraballe", "AD Del Rosario", "Zyre Mangalindan", "Amara Macapagal"]], ["7 Candles", "Seven people light one candle each", ["Ninong Juan Carlo Labrador", "Ninong Joneil Labrador", "Ninong Gener Dalay", "Ninong Dave Espinocilla", "Ninong Arnold Santos", "Ninong Erwin Espinocilla", "Daddy Jay-Mar"]], ["7 Chocolates", "Seven people bring one chocolate each", ["JM Mangalindan", "Lawrence", "Ria Singh", "Beatrice Pastelero", "Sebastian Singh", "Shan Myugi Santos", "Alyssa Mae Jose"]]];
   var list=document.getElementById('list');
   items.forEach(function(m,i){
     var d=document.createElement('details'),s=document.createElement('summary'),ul=document.createElement('ol');
     s.innerHTML='<span class="badge">'+(i+1)+'</span><span class="t">'+m[0]+'<em>'+m[1]+'</em></span>';
     ul.className='roster';
-    for(var k=1;k<=7;k++){var li=document.createElement('li');li.textContent='Guest '+k;ul.appendChild(li);}
+    m[2].forEach(function(n){var li=document.createElement('li');li.textContent=n;ul.appendChild(li);});
     d.appendChild(s);d.appendChild(ul);list.appendChild(d);
   });
   var target=new Date(2027,0,2,15,0,0).getTime();
@@ -239,5 +231,26 @@ document.documentElement.classList.add('js');
   }else{els.forEach(function(el){el.classList.add('in');});}
 })();
 </script>
+<!-- Audio tag (before </body>) -->
+  <audio id="bg-audio" preload="auto" autoplay loop playsinline>
+    <source src="audio/music.mp3" type="audio/mpeg">
+    <source src="audio/music.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    const bgAudio = document.getElementById("bg-audio");
+    bgAudio.play().catch(() => {
+      const unlockAudio = () => {
+        bgAudio.muted = false;
+        bgAudio.play().catch(() => {});
+        window.removeEventListener("pointerdown", unlockAudio);
+        window.removeEventListener("keydown", unlockAudio);
+      };
+      window.addEventListener("pointerdown", unlockAudio, { once: true });
+      window.addEventListener("keydown", unlockAudio, { once: true });
+    });
+  </script>
+</body>
+</html>
 </body>
 </html>
